@@ -21,7 +21,7 @@ PLOTLY_CFG = {"displayModeBar": False, "responsive": True}
 
 
 # ---------------------------------------------------------
-# 2. 시네마 다크 미니멀 디자인 CSS (OTT 스튜디오 스타일)
+# 2. 시네마 다크 미니멀 디자인 CSS (config.toml 없이도 100% 다크 가독성 보장)
 # ---------------------------------------------------------
 def inject_custom_css():
     st.markdown(
@@ -34,11 +34,20 @@ def inject_custom_css():
             color: #F8FAFC;
         }
 
+        /* 앱 전체 및 상단 툴바 배경 다크 강제 */
         .stApp {
-            background-color: #0B0D13;
+            background-color: #0B0D13 !important;
+            color: #F8FAFC !important;
+        }
+        header[data-testid="stHeader"] {
+            background-color: #0B0D13 !important;
+            border-bottom: 1px solid #161B26;
+        }
+        header[data-testid="stHeader"] * {
+            color: #CBD5E1 !important;
         }
 
-        /* 상단 헤더 잘림 방지를 위한 충분한 상단 여백 */
+        /* 상단 헤더 잘림 방지를 위한 충분한 여백 */
         .block-container {
             max-width: 1160px;
             padding-top: 3.8rem;
@@ -47,11 +56,80 @@ def inject_custom_css():
 
         /* 다크 카드 컨테이너 */
         div[data-testid="stVerticalBlockBorderWrapper"] {
-            background-color: #141821;
+            background-color: #141821 !important;
             border: 1px solid #232938 !important;
             border-radius: 16px !important;
             padding: 1.25rem 1.4rem !important;
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+        }
+
+        /* 모든 위젯 라벨·캡션·토글·라디오 글자색 밝게 고정 */
+        [data-testid="stWidgetLabel"] p,
+        [data-testid="stWidgetLabel"] label,
+        div[role="radiogroup"] label p,
+        div[data-testid="stToggle"] p,
+        [data-testid="stCaptionContainer"] p,
+        .stMarkdown p {
+            color: #CBD5E1 !important;
+        }
+
+        /* Selectbox / TextInput 다크 스타일 통일 */
+        div[data-baseweb="select"] > div,
+        div[data-baseweb="input"] > div,
+        div[data-baseweb="base-input"] {
+            background-color: #1A202C !important;
+            border: 1px solid #2E374B !important;
+            border-radius: 10px !important;
+            color: #F8FAFC !important;
+        }
+        div[data-baseweb="select"] span,
+        div[data-baseweb="select"] input,
+        div[data-baseweb="input"] input {
+            color: #F8FAFC !important;
+            -webkit-text-fill-color: #F8FAFC !important;
+        }
+        div[data-baseweb="select"] svg {
+            fill: #94A3B8 !important;
+        }
+        /* 드롭다운 메뉴 목록 다크 처리 */
+        ul[data-baseweb="menu"],
+        div[data-baseweb="popover"] > div {
+            background-color: #1A202C !important;
+            color: #F8FAFC !important;
+            border: 1px solid #2E374B !important;
+        }
+        ul[data-baseweb="menu"] li {
+            color: #E2E8F0 !important;
+        }
+        ul[data-baseweb="menu"] li:hover {
+            background-color: #263043 !important;
+        }
+
+        /* 버튼 / 다운로드 버튼 다크 스타일 */
+        .stButton > button,
+        .stDownloadButton > button {
+            background-color: #1E2534 !important;
+            color: #F8FAFC !important;
+            border: 1px solid #334155 !important;
+            border-radius: 10px !important;
+            font-weight: 600 !important;
+            transition: all 0.15s ease;
+        }
+        .stButton > button:hover,
+        .stDownloadButton > button:hover {
+            background-color: #E50914 !important;
+            border-color: #E50914 !important;
+            color: #FFFFFF !important;
+        }
+        .stButton > button[kind="primary"],
+        .stFormSubmitButton > button {
+            background-color: #E50914 !important;
+            border-color: #E50914 !important;
+            color: #FFFFFF !important;
+        }
+        .stFormSubmitButton > button:hover {
+            background-color: #C20710 !important;
+            border-color: #C20710 !important;
         }
 
         /* 상단 브랜드 바 */
@@ -116,12 +194,17 @@ def inject_custom_css():
             padding: 0 18px;
             font-size: 0.9rem;
             font-weight: 600;
-            color: #94A3B8;
             border: none !important;
             background-color: transparent;
         }
+        .stTabs [data-baseweb="tab"] p {
+            color: #94A3B8 !important;
+            font-weight: 600 !important;
+        }
         .stTabs [aria-selected="true"] {
             background-color: #E50914 !important;
+        }
+        .stTabs [aria-selected="true"] p {
             color: #FFFFFF !important;
         }
         .stTabs [data-baseweb="tab-highlight"] {
@@ -236,7 +319,7 @@ def inject_custom_css():
             font-weight: 700 !important;
             color: #F8FAFC !important;
         }
-        [data-testid="stMetricLabel"] {
+        [data-testid="stMetricLabel"] p {
             font-size: 0.8rem !important;
             color: #94A3B8 !important;
             font-weight: 600 !important;
@@ -247,17 +330,21 @@ def inject_custom_css():
             gap: 8px;
         }
         div[role="radiogroup"] label {
-            background: #141821;
-            border: 1px solid #262E40;
+            background: #1A202C !important;
+            border: 1px solid #2E374B !important;
             border-radius: 10px;
             padding: 6px 14px;
             font-weight: 600;
             font-size: 0.86rem;
         }
 
+        /* 사이드바 다크 처리 */
         section[data-testid="stSidebar"] {
-            background-color: #10131B;
+            background-color: #10131B !important;
             border-right: 1px solid #232938;
+        }
+        section[data-testid="stSidebar"] * {
+            color: #E2E8F0;
         }
         </style>
         """,
@@ -309,7 +396,7 @@ if not check_password():
 
 
 # ---------------------------------------------------------
-# 4. 데이터 로드 & 전처리 (이상치 자동 교정 포함)
+# 4. 데이터 로드 & 전처리 (이상치·쉼표 정제 포함)
 # ---------------------------------------------------------
 REQUIRED_COLS = ["type", "title", "country", "date_added", "release_year", "rating", "duration", "listed_in", "description"]
 
@@ -320,6 +407,17 @@ RATING_GROUP_MAP = {
     "TV-Y7": "어린이·전체", "TV-Y7-FV": "어린이·전체", "TV-Y": "어린이·전체", "TV-G": "어린이·전체", "G": "어린이·전체",
     "NR": "등급 미지정", "UR": "등급 미지정",
 }
+
+
+def parse_clean_tokens(val) -> list:
+    if pd.isna(val):
+        return []
+    tokens = []
+    for part in str(val).split(","):
+        cleaned = part.strip().strip(",").strip()
+        if cleaned and cleaned != "Unknown":
+            tokens.append(cleaned)
+    return tokens
 
 
 def preprocess_netflix(raw_df: pd.DataFrame) -> pd.DataFrame:
@@ -333,16 +431,19 @@ def preprocess_netflix(raw_df: pd.DataFrame) -> pd.DataFrame:
     df["director"] = df["director"].fillna("정보 없음")
     df["cast"] = df["cast"].fillna("정보 없음")
     df["country"] = df["country"].fillna("Unknown")
-    df["rating"] = df["rating"].fillna("NR").str.strip()
+    df["rating"] = df["rating"].fillna("NR").astype(str).str.strip()
     df["duration"] = df["duration"].fillna("Unknown")
     df["listed_in"] = df["listed_in"].fillna("")
     df["description"] = df["description"].fillna("")
 
+    df["country_list"] = df["country"].apply(parse_clean_tokens)
+    df["genre_list"] = df["listed_in"].apply(parse_clean_tokens)
+
     df["date_added_dt"] = pd.to_datetime(df["date_added"].astype(str).str.strip(), errors="coerce")
     df["added_year"] = df["date_added_dt"].dt.year
     df["added_month"] = df["date_added_dt"].dt.month
-    df["primary_country"] = df["country"].apply(lambda x: x.split(",")[0].strip())
-    df["primary_genre"] = df["listed_in"].apply(lambda x: x.split(",")[0].strip())
+    df["primary_country"] = df["country_list"].apply(lambda lst: lst[0] if lst else "Unknown")
+    df["primary_genre"] = df["genre_list"].apply(lambda lst: lst[0] if lst else "Etc")
     df["duration_num"] = df["duration"].str.extract(r"(\d+)").astype(float)
     df["age_group"] = df["rating"].map(RATING_GROUP_MAP).fillna("기타")
     return df.reset_index(drop=True)
@@ -358,7 +459,6 @@ def load_local_data(filepath: str) -> pd.DataFrame:
 # ---------------------------------------------------------
 @st.cache_resource(show_spinner="AI 콘텐츠 추천 엔진을 구축하는 중입니다...")
 def build_nlp_engines(df: pd.DataFrame):
-    # 엔진 1: 작품 기반 메타데이터 + 줄거리 결합 모델
     meta_corpus = (
         (df["listed_in"] + " ") * 2
         + (df["type"] + " ")
@@ -370,7 +470,6 @@ def build_nlp_engines(df: pd.DataFrame):
     vec_meta = TfidfVectorizer(stop_words="english", max_features=7000, ngram_range=(1, 2))
     mat_meta = vec_meta.fit_transform(meta_corpus)
 
-    # 엔진 2: 자유 키워드·시놉시스 탐색 특화 모델
     plot_corpus = (
         df["title"].fillna("") + " "
         + df["listed_in"] + " "
@@ -428,7 +527,7 @@ def render_title_cards(rec_df: pd.DataFrame):
                         <div class="sq-card-meta">{row['primary_country']} · {int(row['release_year'])} · {row['duration']}</div>
                         <div class="sq-card-plot">{plot_txt}</div>
                     </div>
-                    <div style="font-size:0.74rem; color:#64748B; margin-top:10px; border-top:1px solid #262E40; padding-top:7px;">
+                    <div style="font-size:0.74rem; color:#94A3B8; margin-top:10px; border-top:1px solid #262E40; padding-top:7px;">
                         {row['listed_in']}
                     </div>
                 </div>
@@ -496,7 +595,8 @@ vec_meta, mat_meta, vec_plot, mat_plot = build_nlp_engines(df)
 
 movie_cnt = int((df["type"] == "Movie").sum())
 tv_cnt = int((df["type"] == "TV Show").sum())
-country_cnt = int(df["country"].replace("Unknown", np.nan).dropna().str.split(", ").explode().nunique())
+all_country_series = df["country_list"].explode().dropna()
+country_cnt = int(all_country_series.nunique())
 
 
 # ---------------------------------------------------------
@@ -603,15 +703,10 @@ with tab1:
 
 
 # =========================================================
-# TAB 2: AI 신작 기획(Greenlight) 시뮬레이터
+# TAB 2: AI 신작 기획(Greenlight) 시뮬레이터 (포맷별 장르·등급 동적 연동)
 # =========================================================
 with tab2:
-    top_countries = (
-        df["country"].replace("Unknown", np.nan).dropna().str.split(", ").explode().value_counts().head(25).index.tolist()
-    )
-    top_genres = (
-        df["listed_in"].str.split(", ").explode().value_counts().head(25).index.tolist()
-    )
+    top_countries = all_country_series.value_counts().head(25).index.tolist()
 
     g_left, g_right = st.columns([1.0, 1.4], gap="large")
 
@@ -621,20 +716,29 @@ with tab2:
             st.markdown('<div class="sq-desc">기획 중인 오리지널·수급작의 조건을 입력하면 시장 포화도와 최적 편성 시기를 진단합니다.</div>', unsafe_allow_html=True)
 
             p_type = st.radio("포맷", ["TV Show", "Movie"], horizontal=True)
+
+            # 선택한 포맷(TV Show / Movie)에 존재하는 장르·등급만 동적으로 표시
+            sub_type = df[df["type"] == p_type]
+            format_genres = sub_type["genre_list"].explode().dropna().value_counts().head(20).index.tolist()
+            format_ratings = (
+                ["TV-MA", "TV-14", "TV-PG", "TV-Y7", "TV-Y", "TV-G"]
+                if p_type == "TV Show"
+                else ["R", "PG-13", "TV-MA", "TV-14", "PG", "G"]
+            )
+
             kr_idx = top_countries.index("South Korea") if "South Korea" in top_countries else 0
             p_country = st.selectbox("제작 · 타깃 국가", top_countries, index=kr_idx)
-            p_genre = st.selectbox("핵심 장르", top_genres, index=0)
-            p_rating = st.selectbox("목표 시청 등급", ["TV-MA", "TV-14", "TV-PG", "PG-13", "R", "TV-Y7"], index=0)
+            p_genre = st.selectbox("핵심 장르", format_genres, index=0)
+            p_rating = st.selectbox("목표 시청 등급", format_ratings, index=0)
             p_pitch = st.text_input(
                 "핵심 키워드 / 시놉시스 (선택, 영문)",
                 value="crime mystery detective suspense",
                 placeholder="경쟁작 매칭 정확도를 높여줍니다",
             )
 
-    # 시장 포화도 · 성장성 · 블루오션 점수 계산
-    sub_type = df[df["type"] == p_type]
-    mask_country = sub_type["country"].str.contains(p_country, regex=False)
-    mask_genre = sub_type["listed_in"].str.contains(p_genre, regex=False)
+    # 시장 포화도 · 성장성 · 블루오션 점수 계산 (정확한 토큰 매칭)
+    mask_country = sub_type["country_list"].apply(lambda lst: p_country in lst)
+    mask_genre = sub_type["genre_list"].apply(lambda lst: p_genre in lst)
     combo_df = sub_type[mask_country & mask_genre]
 
     country_total = max(1, int(mask_country.sum()))
@@ -655,13 +759,13 @@ with tab2:
 
     if blue_ocean_score >= 72:
         v_cls, v_label = "sq-badge-good", "블루오션 유망 · 적극 편성 권장"
-        v_msg = f"{p_country} 내 해당 장르 공급이 글로벌 수요 비중 대비 적어 차별화 여지가 큽니다."
+        v_msg = f"{p_country} 내 {p_genre} 공급 비중({local_share*100:.1f}%)이 글로벌 평균({global_share*100:.1f}%) 대비 낮아 차별화 여지가 큽니다."
     elif blue_ocean_score >= 52:
         v_cls, v_label = "sq-badge-mid", "균형 시장 · 차별화 전략 필요"
-        v_msg = "안정적 시청 수요가 검증된 구간이나, 캐스팅·스토리 차별화 포인트가 중요합니다."
+        v_msg = f"{p_country} 내 {p_genre} 비중({local_share*100:.1f}%)은 안정적 수요 구간입니다. 캐스팅·스토리 차별화가 핵심입니다."
     else:
         v_cls, v_label = "sq-badge-high", "레드오션 주의 · 경쟁 포화"
-        v_msg = "유사 포맷 공급이 매우 밀집된 구간입니다. 서브 장르 결합이나 편성 시기 분산이 필요합니다."
+        v_msg = f"{p_country} 내 {p_genre} 공급 비중({local_share*100:.1f}%)이 글로벌 평균({global_share*100:.1f}%)보다 높아 경쟁이 치열합니다."
 
     # 월별 편성 시즌 분석
     month_src = sub_type[mask_genre] if genre_total >= 20 else sub_type
@@ -697,17 +801,26 @@ with tab2:
                     marker_color=["#E50914" if m == peak_month else ("#10B981" if m == quiet_month else "#334155") for m in range(1, 13)],
                     text=m_counts.values,
                     textposition="outside",
+                    textfont=dict(color="#E2E8F0", size=11),
                     cliponaxis=False,
                 )
             )
             fig_m.update_layout(
-                title=dict(text=f"{p_genre} 월별 신규 공개 패턴 (빨강: 최다 / 초록: 틈새)", font=dict(size=13, color="#CBD5E1"), x=0),
+                template="plotly_dark",
+                font=dict(color="#E2E8F0"),
+                title=dict(text=f"{p_genre} 월별 신규 공개 패턴 (빨강: 최다 / 초록: 틈새)", font=dict(size=13, color="#E2E8F0"), x=0),
                 paper_bgcolor="rgba(0,0,0,0)",
                 plot_bgcolor="rgba(0,0,0,0)",
-                height=260,
-                margin=dict(t=40, b=10, l=10, r=10),
-                yaxis=dict(range=[0, max(m_counts.values) * 1.24 + 1], showgrid=True, gridcolor="#1E2534", title=""),
-                xaxis=dict(tickangle=0, tickfont=dict(size=11, color="#94A3B8")),
+                height=265,
+                margin=dict(t=42, b=10, l=10, r=10),
+                yaxis=dict(
+                    range=[0, max(m_counts.values) * 1.28 + 1],
+                    showgrid=True,
+                    gridcolor="#1E2534",
+                    tickfont=dict(color="#94A3B8", size=11),
+                    title="",
+                ),
+                xaxis=dict(tickangle=0, tickfont=dict(size=11, color="#CBD5E1")),
                 showlegend=False,
             )
             st.plotly_chart(fig_m, use_container_width=True, config=PLOTLY_CFG)
@@ -732,9 +845,7 @@ with tab2:
 # TAB 3: 글로벌 블루오션 & 국가별 장르 전략
 # =========================================================
 with tab3:
-    country_counts = (
-        df["country"].replace("Unknown", np.nan).dropna().str.split(", ").explode().value_counts().reset_index()
-    )
+    country_counts = all_country_series.value_counts().reset_index()
     country_counts.columns = ["country", "count"]
 
     with st.container(border=True):
@@ -761,11 +872,13 @@ with tab3:
             lakecolor="#0B0D13",
         )
         fig_world.update_layout(
+            template="plotly_dark",
+            font=dict(color="#E2E8F0"),
             paper_bgcolor="rgba(0,0,0,0)",
             plot_bgcolor="rgba(0,0,0,0)",
             height=380,
             margin=dict(t=4, b=4, l=0, r=0),
-            coloraxis_colorbar=dict(title="작품 수", tickfont=dict(color="#94A3B8"), title_font=dict(color="#94A3B8")),
+            coloraxis_colorbar=dict(title="작품 수", tickfont=dict(color="#CBD5E1"), title_font=dict(color="#CBD5E1")),
         )
         st.plotly_chart(fig_world, use_container_width=True, config=PLOTLY_CFG)
 
@@ -781,9 +894,9 @@ with tab3:
         with h2:
             target_c = st.selectbox("분석 국가 선택", major_countries, index=kr_pos, label_visibility="collapsed")
 
-        global_genres = df["listed_in"].str.split(", ").explode().value_counts(normalize=True) * 100
-        c_sub = df[df["country"].str.contains(target_c, regex=False)]
-        local_genres = c_sub["listed_in"].str.split(", ").explode().value_counts(normalize=True) * 100
+        global_genres = df["genre_list"].explode().dropna().value_counts(normalize=True) * 100
+        c_sub = df[df["country_list"].apply(lambda lst: target_c in lst)]
+        local_genres = c_sub["genre_list"].explode().dropna().value_counts(normalize=True) * 100
 
         top14_g = global_genres.head(14).index
         gap_df = pd.DataFrame({
@@ -802,25 +915,29 @@ with tab3:
                 marker_color=["#E50914" if v >= 0 else "#38BDF8" for v in gap_df["격차(%p)"]],
                 text=[f"{v:+.1f}%p" for v in gap_df["격차(%p)"]],
                 textposition="outside",
+                textfont=dict(color="#E2E8F0", size=11),
                 cliponaxis=False,
             )
         )
-        max_abs = max(5.0, float(gap_df["격차(%p)"].abs().max()) * 1.28)
+        max_abs = max(5.0, float(gap_df["격차(%p)"].abs().max()) * 1.32)
         fig_gap.update_layout(
+            template="plotly_dark",
+            font=dict(color="#E2E8F0"),
             paper_bgcolor="rgba(0,0,0,0)",
             plot_bgcolor="rgba(0,0,0,0)",
             height=420,
-            margin=dict(t=12, b=10, l=10, r=46),
+            margin=dict(t=12, b=10, l=10, r=48),
             xaxis=dict(
                 range=[-max_abs, max_abs],
                 zeroline=True,
                 zerolinecolor="#475569",
                 showgrid=True,
                 gridcolor="#1E2534",
+                tickfont=dict(color="#94A3B8", size=11),
                 title="글로벌 평균 대비 비중 격차 (%p)  |  파랑: 블루오션(공급 부족) · 빨강: 특화 장르",
-                title_font=dict(size=11, color="#94A3B8"),
+                title_font=dict(size=11, color="#CBD5E1"),
             ),
-            yaxis=dict(title="", tickfont=dict(size=11, color="#CBD5E1")),
+            yaxis=dict(title="", tickfont=dict(size=11, color="#E2E8F0")),
         )
         st.plotly_chart(fig_gap, use_container_width=True, config=PLOTLY_CFG)
 
@@ -854,13 +971,15 @@ with tab4:
             )
             fig_yr.update_traces(line=dict(width=3), marker=dict(size=8))
             fig_yr.update_layout(
+                template="plotly_dark",
+                font=dict(color="#E2E8F0"),
                 paper_bgcolor="rgba(0,0,0,0)",
                 plot_bgcolor="rgba(0,0,0,0)",
                 height=340,
                 margin=dict(t=12, b=10, l=10, r=14),
-                xaxis=dict(tickangle=0, showgrid=False, title=""),
-                yaxis=dict(showgrid=True, gridcolor="#1E2534", title="작품 수"),
-                legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1, title=""),
+                xaxis=dict(tickangle=0, showgrid=False, title="", tickfont=dict(color="#CBD5E1")),
+                yaxis=dict(showgrid=True, gridcolor="#1E2534", title="작품 수", tickfont=dict(color="#94A3B8")),
+                legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1, title="", font=dict(color="#E2E8F0")),
             )
             st.plotly_chart(fig_yr, use_container_width=True, config=PLOTLY_CFG)
 
@@ -878,8 +997,10 @@ with tab4:
                 hole=0.58,
                 color_discrete_sequence=["#E50914", "#F97316", "#38BDF8", "#10B981", "#64748B"],
             )
-            fig_age.update_traces(textposition="inside", textinfo="percent+label", textfont_size=11)
+            fig_age.update_traces(textposition="inside", textinfo="percent+label", textfont=dict(size=11, color="#FFFFFF"))
             fig_age.update_layout(
+                template="plotly_dark",
+                font=dict(color="#E2E8F0"),
                 paper_bgcolor="rgba(0,0,0,0)",
                 plot_bgcolor="rgba(0,0,0,0)",
                 height=340,
@@ -897,13 +1018,15 @@ with tab4:
             mov_dur = df[(df["type"] == "Movie") & (df["duration_num"].between(30, 200))]["duration_num"]
             fig_md = px.histogram(mov_dur, nbins=28, color_discrete_sequence=["#E50914"])
             fig_md.update_layout(
-                title=dict(text=f"영화 러닝타임 분포 (중앙값 {mov_dur.median():.0f}분)", font=dict(size=13, color="#CBD5E1"), x=0),
+                template="plotly_dark",
+                font=dict(color="#E2E8F0"),
+                title=dict(text=f"영화 러닝타임 분포 (중앙값 {mov_dur.median():.0f}분)", font=dict(size=13, color="#E2E8F0"), x=0),
                 paper_bgcolor="rgba(0,0,0,0)",
                 plot_bgcolor="rgba(0,0,0,0)",
-                height=260,
+                height=265,
                 margin=dict(t=38, b=10, l=10, r=10),
-                xaxis=dict(title="러닝타임 (분)", tickangle=0),
-                yaxis=dict(title="영화 수", showgrid=True, gridcolor="#1E2534"),
+                xaxis=dict(title="러닝타임 (분)", tickangle=0, tickfont=dict(color="#CBD5E1")),
+                yaxis=dict(title="영화 수", showgrid=True, gridcolor="#1E2534", tickfont=dict(color="#94A3B8")),
                 showlegend=False,
             )
             st.plotly_chart(fig_md, use_container_width=True, config=PLOTLY_CFG)
@@ -919,17 +1042,20 @@ with tab4:
                     marker_color="#38BDF8",
                     text=tv_cnts.values,
                     textposition="outside",
+                    textfont=dict(color="#E2E8F0", size=11),
                     cliponaxis=False,
                 )
             )
             fig_tv.update_layout(
-                title=dict(text=f"시리즈 시즌 수 분포 (단일 시즌 비중 {(tv_dur==1).mean()*100:.1f}%)", font=dict(size=13, color="#CBD5E1"), x=0),
+                template="plotly_dark",
+                font=dict(color="#E2E8F0"),
+                title=dict(text=f"시리즈 시즌 수 분포 (단일 시즌 비중 {(tv_dur==1).mean()*100:.1f}%)", font=dict(size=13, color="#E2E8F0"), x=0),
                 paper_bgcolor="rgba(0,0,0,0)",
                 plot_bgcolor="rgba(0,0,0,0)",
-                height=260,
+                height=265,
                 margin=dict(t=38, b=10, l=10, r=10),
-                xaxis=dict(title="", tickangle=0),
-                yaxis=dict(range=[0, tv_cnts.max() * 1.24], title="시리즈 수", showgrid=True, gridcolor="#1E2534"),
+                xaxis=dict(title="", tickangle=0, tickfont=dict(color="#CBD5E1")),
+                yaxis=dict(range=[0, tv_cnts.max() * 1.28], title="시리즈 수", showgrid=True, gridcolor="#1E2534", tickfont=dict(color="#94A3B8")),
                 showlegend=False,
             )
             st.plotly_chart(fig_tv, use_container_width=True, config=PLOTLY_CFG)
